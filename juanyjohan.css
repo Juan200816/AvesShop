@@ -1,0 +1,46 @@
+body {
+    /* Gradiente de fondo con colores de amanecer/atardecer */
+    background: linear-gradient(135deg, #FFC75F, #FF8066, #A6E3E9, #90A0C0);
+    /* Animación del degradado para simular movimiento */
+    background-size: 400% 400%;
+    animation: background-movement 15s ease infinite;
+    
+    /* Agregamos una capa de estrellas o textura sutil */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23ffffff" fill-opacity="0.1" d="M10 0l-1.5 4.5L0 6.5l8.5 1.5L10 16l1.5-4.5L20 6.5l-8.5-1.5z"/></svg>');
+    opacity: 0.5;
+    z-index: -1;
+    animation: fly-birds 20s linear infinite;
+}
+
+/* Animación del movimiento del fondo */
+@keyframes background-movement {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animación de los "pájaros" (estrellas) moviéndose */
+@keyframes fly-birds {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-100%) rotate(360deg);
+    }
+}

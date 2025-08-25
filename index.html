@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pajarería El Vuelo Dorado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        .titulo{
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+        
+        :root {
+            --color-primary: #1e3a8a;
+            --color-secondary: #fcd34d;
+            --color-text: #333;
+            --color-background: #f1f5f9;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--color-background);
+            color: var(--color-text);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Encabezado */
+        .header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+            background: linear-gradient(to right, var(--color-primary), #3b82f6);
+            color: white;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+        
+        /* Sección de productos */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .price {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #3b82f6;
+        }
+        
+        /* Sección de Formulario */
+        .form-section {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 4rem;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #facc15;
+        }
+
+        /* Sección de Confirmación */
+        .confirmation-section {
+            display: none; /* Oculto por defecto */
+            text-align: center;
+            padding: 4rem;
+            margin-top: 4rem;
+            background-color: #d1fae5;
+            border-radius: 15px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .confirmation-section h2 {
+            color: #065f46;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-section p {
+            font-size: 1.25rem;
+            color: #10b981;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #3b82f6;
+        }
+        
+        /* Pie de página */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1 class="titulo">Aveshop</h1>
+            <p>Encuentra a tu nuevo compañero emplumado. Calidad y felicidad garantizadas.</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="products" id="inicio">
+            <div class="product-card">
+                <img src="https://avesornamentaisjej.cdn.magazord.com.br/img/2024/03/produto/772/147-rosela-rubina-2.png?ims=600x600"alt="rosela">
+                <div class="product-info">
+                    <h3>Rosela </h3>
+                    <p class="price">COP $1.500.000</p>
+                    <a href="#formulario" class="btn">Comprar</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/157577969/large.jpg" alt="Cacatúa Ninfa">
+                <div class="product-info">
+                    <h3>Cacatúa Ninfa</h3>
+                    <p class="price">COP $100.000</p>
+                    <a href="#formulario" class="btn">Comprar</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Male_adult_Gouldian_Finch.jpg" alt="diamante">
+                <div class="product-info">o"
+                    <h3>diamante</h3>
+                    <p class="price">COP $180.000</p>
+                    <a href="#formulario" class="btn">Comprar</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Rosy-faced_lovebirds_%28Agapornis_roseicollis_roseicollis%29_composite_1_of_3.jpg" alt="Agaporni">
+                <div class="product-info">
+                    <h3>Agaporni</h3>
+                    <p class="price">COP $450.000</p>
+                    <a href="#formulario" class="btn">Comprar</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="formulario" class="form-section">
+            <h2>Datos de Compra</h2>
+            <form id="compra-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" required>
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad" name="edad" min="18" required>
+                </div>
+                <div class="form-group">
+                    <label for="ciudad">Ciudad</label>
+                    <input type="text" id="ciudad" name="ciudad" required>
+                </div>
+                <div class="form-group">
+                    <label for="pais">País</label>
+                    <input type="text" id="pais" name="pais" required>
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" name="direccion" required>
+                </div>
+                <div class="form-group">
+                    <label for="pago">Forma de Pago</label>
+                    <select id="pago" name="pago" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="transferencia">Transferencia Bancaria (Nequi/Daviplata)</option>
+                        <option value="efectivo">Efectivo contra entrega</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Datos</button>
+            </form>
+        </section>
+
+        <section id="confirmacion" class="confirmation-section">
+            <h2>¡Compra Exitosa! 🎉</h2>
+            <p>Tu pedido ha sido procesado correctamente. Nos pondremos en contacto contigo pronto.</p>
+            <a href="#inicio" class="back-btn">Volver al Inicio</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AvesShop. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('compra-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita que el formulario se envíe realmente
+
+            // Oculta el formulario y muestra la sección de confirmación
+            document.getElementById('formulario').style.display = 'none';
+            document.getElementById('confirmacion').style.display = 'block';
+
+            // Desplázate a la parte superior de la sección de confirmación
+            document.getElementById('confirmacion').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
